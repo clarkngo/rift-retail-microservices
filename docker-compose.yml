@@ -1,0 +1,88 @@
+# RiftRetail local summon — PostgreSQL 16+ per shard + The Arcane Stream (Kafka)
+networks:
+  rift-network:
+    driver: bridge
+
+services:
+  postgres-item:
+    image: postgres:16-alpine
+    container_name: rift-postgres-item
+    environment:
+      POSTGRES_DB: rift_item_db
+      POSTGRES_USER: rift
+      POSTGRES_PASSWORD: rift
+    ports:
+      - "5433:5432"
+    volumes:
+      - rift_item_data:/var/lib/postgresql/data
+    networks:
+      - rift-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rift -d rift_item_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres-stock:
+    image: postgres:16-alpine
+    container_name: rift-postgres-stock
+    environment:
+      POSTGRES_DB: rift_stock_db
+      POSTGRES_USER: rift
+      POSTGRES_PASSWORD: rift
+    ports:
+      - "5434:5432"
+    volumes:
+      - rift_stock_data:/var/lib/postgresql/data
+    networks:
+      - rift-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rift -d rift_stock_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres-purchase:
+    image: postgres:16-alpine
+    container_name: rift-postgres-purchase
+    environment:
+      POSTGRES_DB: rift_purchase_db
+      POSTGRES_USER: rift
+      POSTGRES_PASSWORD: rift
+    ports:
+      - "5435:5432"
+    volumes:
+      - rift_purchase_data:/var/lib/postgresql/data
+    networks:
+      - rift-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rift -d rift_purchase_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  kafka:
+    image: docker.io/bitnamilegacy/kafka:4.0.0
+    container_name: rift-kafka
+    ports:
+      - "9092:9092"
+    volumes:
+      - kafka_data:/bitnami
+    environment:
+      - KAFKA_CFG_NODE_ID=0
+      - KAFKA_CFG_PROCESS_ROLES=controller,broker
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
+      - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_CFG_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093
+    networks:
+      - rift-network
+
+volumes:
+  rift_item_data:
+  rift_stock_data:
+  rift_purchase_data:
+  kafka_data:
+    driver: local

@@ -1,0 +1,8 @@
+# RiftRetail Coding Rules
+
+- **Virtual Threads:** Always enable virtual threads in `application.yml` via `spring.threads.virtual.enabled: true`.
+- **Naming:** Use the package `com.riftretail.[service]`.
+- **Data:** Use Java Records for DTOs and Kafka Events.
+- **Feign:** All Feign clients must include a `@CircuitBreaker` name from Resilience4j.
+- **Docker:** Generate a `docker-compose.yml` that uses PostgreSQL 16+ and Bitnami Kafka.
+- **Vibe:** Use "Wild Rift" terminology in logs (e.g., "Initializing Rift Gateway...", "Stock Service is Legendary!").

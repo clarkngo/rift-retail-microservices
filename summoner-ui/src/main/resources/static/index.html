@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>RiftRetail — Summoner Shop</title>
+  <link rel="stylesheet" href="/styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<header class="rift-header">
+  <div class="rift-header__inner">
+    <h1 class="rift-title">RiftRetail</h1>
+    <p class="rift-tagline">Wild Rift shop cockpit — catalog · stock · checkout</p>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="panel controls">
+    <label class="field">
+      <span class="field__label">Summoner ID</span>
+      <input type="number" id="summonerId" min="1" value="1" class="field__input"/>
+    </label>
+    <button type="button" id="refreshBtn" class="btn btn--primary">Refresh catalog</button>
+    <p class="hint">Run item (8081), stock (8082), purchase (8083), Kafka + herald (8084) per README. UI proxy: <strong>8090</strong>.</p>
+  </section>
+
+  <section id="alert" class="alert alert--hidden" role="status"></section>
+
+  <section class="panel">
+    <h2 class="section-title">Shop catalog</h2>
+    <div id="loading" class="loading">Loading the Rift shop…</div>
+    <div id="grid" class="grid grid--hidden"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Last checkout</h2>
+    <pre id="lastPurchase" class="json-out">—</pre>
+  </section>
+</main>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
