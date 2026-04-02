@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: herald-service
+  threads:
+    virtual:
+      enabled: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: herald-announcers
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.riftretail.common.events
+        spring.json.value.default.type: com.riftretail.common.events.PurchaseEvent
+        spring.json.use.type.headers: false
+
+server:
+  port: 8084
+
+logging:
+  level:
+    com.riftretail: INFO
