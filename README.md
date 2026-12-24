@@ -2,6 +2,11 @@
 
 Wild Rift–themed microservices demo: item catalog, stock, purchases (Feign + Kafka), and a herald consumer.
 
+
+## Animated prototype
+
+[Brick Town](https://clarkngo.github.io/animation-styles/brick-town/) turns the services into a toy-brick town. Buying an item plays the real `CheckoutService` flow: the Feign calls, the stock check, the save, the Kafka event and the herald's announcement. Switch Kafka off to see the purchase saved without the announcement.
+
 ## Prerequisites
 
 | Tool | Notes |
